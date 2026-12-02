@@ -1,0 +1,51 @@
+@startuml 03_sequence_enroll
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+title 手作社 CraftLink — 序列圖：報名興趣班
+
+actor "社區學員" as S
+participant "Browser\n(Templates)" as B
+participant "Views" as V
+participant "Models\n(DB)" as M
+
+S -> B: 開啟課程詳情頁
+B -> V: GET /courses/<id>/
+V -> M: 讀取 Course + Artisan + Org
+M --> V: 課程資料
+V --> B: 顯示詳情（名額/費用）
+B --> S: 顯示「立即報名」
+
+S -> B: 按報名（需已登入）
+B -> V: POST /courses/<id>/enroll/
+V -> M: 檢查是否已登入
+alt 未登入
+  V --> B: redirect 登入頁
+else 已登入
+  V -> M: 檢查名額 & 是否重複報名
+  alt 名額已滿 / 已報名
+    V --> B: 顯示錯誤訊息
+  else 可報名
+    V -> M: create Enrollment(status=pending/confirmed)
+    M --> V: 成功
+    V --> B: redirect 我的報名
+    B --> S: 顯示報名成功
+  end
+end
+
+== 管理我的報名（CRUD） ==
+
+S -> B: 開啟「我的報名」
+B -> V: GET /my/enrollments/
+V -> M: filter Enrollment by user
+M --> V: 列表
+V --> B: 顯示報名清單
+
+S -> B: 取消報名
+B -> V: POST /my/enrollments/<id>/cancel/
+V -> M: update status=cancelled
+M --> V: OK
+V --> B: 更新列表
+
+@enduml

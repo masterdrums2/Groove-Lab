@@ -1,0 +1,56 @@
+@startuml 04_sequence_order
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+title 手作社 CraftLink — 序列圖：購買義賣商品（轉數快待確認）
+
+actor "買家/學員" as S
+participant "Browser\n(Templates)" as B
+participant "Views" as V
+participant "Models\n(DB)" as M
+actor "機構職員/達人" as Staff
+
+S -> B: 瀏覽商品詳情
+B -> V: GET /shop/<id>/
+V -> M: 讀取 Product
+M --> V: 商品資料
+V --> B: 顯示價格/庫存/類型
+
+S -> B: 下單（數量）
+B -> V: POST /shop/<id>/order/
+V -> M: 檢查登入、庫存
+alt 庫存不足
+  V --> B: 錯誤提示
+else 可下單
+  V -> M: create Order(status=pending_payment)\n+ OrderItem\n扣減/預留 stock
+  M --> V: Order 建立
+  V --> B: 顯示付款指示（FPS/PayMe）
+  B --> S: 請轉帳並填付款參考
+end
+
+S -> B: 提交付款參考 / 備註
+B -> V: POST /my/orders/<id>/payment-ref/
+V -> M: update payment_ref
+M --> V: OK
+V --> B: 等待確認
+
+Staff -> B: 後台查看待確認訂單
+B -> V: GET /manage/orders/
+V -> M: filter pending_payment
+M --> V: 列表
+V --> B: 顯示訂單
+
+Staff -> B: 確認已收款
+B -> V: POST /manage/orders/<id>/confirm/
+V -> M: update status=paid
+M --> V: OK
+V --> B: 訂單已確認
+
+note right of S
+  MVP 不做即時支付閘道
+  以「轉數快待確認」
+  符合香港小店實況
+end note
+
+@enduml
