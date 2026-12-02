@@ -1,0 +1,60 @@
+@startuml 05_architecture
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+title 手作社 CraftLink — 系統架構圖（Django MVT）
+
+actor "使用者\n(學員/達人/機構)" as U
+
+node "Client" {
+  component "Responsive Web\nHTML/CSS/JS" as FE
+}
+
+node "Django Application" {
+  package "URLs" as URL
+  package "Views" as Views
+  package "Templates" as Tpl
+  package "Forms" as Forms
+  package "Models" as Models
+  package "Admin" as Admin
+}
+
+database "SQLite / DB" as DB
+
+U --> FE : HTTPS
+FE --> URL : Request
+URL --> Views
+Views --> Forms
+Views --> Models
+Views --> Tpl
+Tpl --> FE : HTML Response
+Models --> DB
+Admin --> Models
+
+package "Apps（建議）" {
+  [accounts] as A1
+  [courses] as A2
+  [shop] as A3
+  [cms] as A4
+}
+
+A1 .. Models
+A2 .. Models
+A3 .. Models
+A4 .. Models
+
+note bottom of A1
+  註冊登入、Profile、角色
+end note
+note bottom of A2
+  Course、Enrollment、Artisan、Org
+end note
+note bottom of A3
+  Product、Order、OrderItem
+end note
+note bottom of A4
+  Post 消息、靜態頁
+end note
+
+@enduml

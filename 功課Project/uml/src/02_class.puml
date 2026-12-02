@@ -1,0 +1,138 @@
+@startuml 02_class
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Noto Sans CJK TC"
+title 手作社 CraftLink — 類別圖（Class Diagram）\nDjango Models（MVP）
+
+class User <<Django Auth>> {
+  +id: int
+  +username: str
+  +email: str
+  +password: str
+  +first_name: str
+  +last_name: str
+}
+
+class Profile {
+  +id: int
+  +role: student|artisan|charity|admin
+  +phone: str
+  +bio: text
+  --
+  對應社區學員 / 達人 / 機構職員
+}
+
+class CharityOrganization {
+  +id: int
+  +name: str
+  +description: text
+  +contact_email: str
+  +whatsapp: str
+  +address: str
+  +is_active: bool
+}
+
+class Artisan {
+  +id: int
+  +display_name: str
+  +specialty: str
+  +specialty_type: str
+  +bio: text
+  +is_verified: bool
+}
+
+class Course {
+  +id: int
+  +title: str
+  +description: text
+  +category: str
+  +location: str
+  +start_at: datetime
+  +end_at: datetime
+  +capacity: int
+  +fee: decimal
+  +status: open|full|closed
+  --
+  達人與慈善機構合作開班
+}
+
+class Enrollment {
+  +id: int
+  +status: pending|confirmed|cancelled
+  +note: text
+  +created_at: datetime
+  +updated_at: datetime
+  --
+  興趣班報名（CRUD 核心）
+}
+
+class Product {
+  +id: int
+  +name: str
+  +description: text
+  +product_type: class_work|community_craft|merch
+  +price: decimal
+  +stock: int
+  +image: ImageField
+  +is_published: bool
+  --
+  習作 / 弱勢社群手作 / 文創週邊
+}
+
+class Order {
+  +id: int
+  +status: pending_payment|paid|cancelled|shipped
+  +total_amount: decimal
+  +payment_method: fps|payme|other
+  +payment_ref: str
+  +created_at: datetime
+}
+
+class OrderItem {
+  +id: int
+  +quantity: int
+  +unit_price: decimal
+}
+
+class Post {
+  +id: int
+  +title: str
+  +body: text
+  +published_at: datetime
+  +is_published: bool
+}
+
+User "1" -- "1" Profile : has >
+Profile "0..*" -- "0..1" CharityOrganization : works_for >
+Profile "0..1" -- "0..1" Artisan : is >
+
+CharityOrganization "1" -- "0..*" Course : organizes >
+Artisan "1" -- "0..*" Course : teaches >
+User "1" -- "0..*" Enrollment : registers >
+Course "1" -- "0..*" Enrollment : has >
+
+CharityOrganization "0..1" -- "0..*" Product : sells >
+Artisan "0..1" -- "0..*" Product : creates >
+Course "0..1" -- "0..*" Product : related_work >
+
+User "1" -- "0..*" Order : places >
+Order "1" -- "1..*" OrderItem : contains >
+Product "1" -- "0..*" OrderItem : included_in >
+
+User "1" -- "0..*" Post : authors >
+
+note bottom of Product
+  product_type：
+  class_work = 興趣班習作
+  community_craft = 弱勢社群手作
+  merch = 原創文創週邊
+end note
+
+note bottom of Enrollment
+  學員可 Create / Read /
+  Update(改期備註) / Delete(取消)
+end note
+
+@enduml

@@ -1,0 +1,88 @@
+@startuml 01_use_case
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam defaultFontName "Noto Sans CJK TC"
+title 手作社 CraftLink — 用例圖（Use Case Diagram）\n社區興趣班預約 × 義賣小店
+
+left to right direction
+
+actor "社區學員" as Student
+actor "手作達人" as Artisan
+actor "慈善機構職員" as Charity
+actor "系統管理員" as Admin
+
+rectangle "CraftLink 營運平台" {
+  usecase "註冊 / 登入 / 登出" as UC_Auth
+  usecase "瀏覽興趣班" as UC_BrowseClass
+  usecase "查看課程詳情" as UC_ClassDetail
+  usecase "報名興趣班" as UC_Enroll
+  usecase "管理我的報名\n(查閱/改期/取消)" as UC_MyEnroll
+  usecase "瀏覽義賣商品" as UC_BrowseShop
+  usecase "購買手作/習作/文創" as UC_Buy
+  usecase "管理我的訂單" as UC_MyOrder
+  usecase "查看活動消息" as UC_News
+  usecase "聯絡平台" as UC_Contact
+
+  usecase "建立/編輯興趣班" as UC_ManageClass
+  usecase "確認/管理報名" as UC_ManageEnroll
+  usecase "上架/編輯商品" as UC_ManageProduct
+  usecase "處理訂單\n(確認轉數快付款)" as UC_ManageOrder
+  usecase "管理合作機構資料" as UC_Org
+  usecase "管理達人資料" as UC_Artisan
+  usecase "發佈消息公告" as UC_Post
+}
+
+Student --> UC_Auth
+Student --> UC_BrowseClass
+Student --> UC_ClassDetail
+Student --> UC_Enroll
+Student --> UC_MyEnroll
+Student --> UC_BrowseShop
+Student --> UC_Buy
+Student --> UC_MyOrder
+Student --> UC_News
+Student --> UC_Contact
+
+Artisan --> UC_Auth
+Artisan --> UC_ManageClass
+Artisan --> UC_ManageEnroll
+Artisan --> UC_ManageProduct
+Artisan --> UC_News
+
+Charity --> UC_Auth
+Charity --> UC_ManageClass
+Charity --> UC_ManageEnroll
+Charity --> UC_ManageProduct
+Charity --> UC_ManageOrder
+Charity --> UC_Org
+Charity --> UC_Post
+
+Admin --> UC_Auth
+Admin --> UC_Org
+Admin --> UC_Artisan
+Admin --> UC_ManageClass
+Admin --> UC_ManageProduct
+Admin --> UC_ManageOrder
+Admin --> UC_Post
+
+UC_Enroll ..> UC_Auth : <<include>>
+UC_Buy ..> UC_Auth : <<include>>
+UC_MyEnroll ..> UC_Auth : <<include>>
+UC_MyOrder ..> UC_Auth : <<include>>
+UC_ManageClass ..> UC_Auth : <<include>>
+
+note right of UC_Buy
+  MVP：簡單落單
+  + 轉數快待確認
+  （完整購物車可後期）
+end note
+
+note right of UC_Enroll
+  主功能：社區人士
+  報名達人×機構合作班
+end note
+
+@enduml
