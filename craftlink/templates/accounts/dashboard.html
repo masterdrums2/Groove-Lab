@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}會員中心｜手作社 CraftLink{% endblock %}
+{% block content %}
+<section>
+  <h1>會員中心</h1>
+  <p>你好，{{ user.username }}！</p>
+  <p>之後呢度會顯示你的興趣班報名／訂單。</p>
+  <p>
+    <a class="btn" href="{% url 'course_list' %}">瀏覽興趣班</a>
+  </p>
+  <form method="post" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <button class="btn" type="submit">登出</button>
+  </form>
+</section>
+{% endblock %}

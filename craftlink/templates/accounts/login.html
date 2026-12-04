@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}登入｜手作社 CraftLink{% endblock %}
+{% block content %}
+<section style="max-width:480px;margin:2rem auto;">
+  <h1>登入</h1>
+  <form method="post" action="{% url 'accounts:login' %}">
+    {% csrf_token %}
+    <p><label>電郵<br><input type="email" name="email" required></label></p>
+    <p><label>密碼<br><input type="password" name="password" required></label></p>
+    <p><button class="btn" type="submit">登入</button></p>
+  </form>
+  <p>未有帳號？<a href="{% url 'accounts:register' %}">註冊</a></p>
+</section>
+{% endblock %}
