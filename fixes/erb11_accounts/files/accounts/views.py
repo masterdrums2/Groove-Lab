@@ -16,9 +16,9 @@ def login(request):
         )
         if user is not None:
             auth.login(request, user)
-            messages.success(request, "登入成功！")
+            messages.success(request, "Login successful")
             return redirect("accounts:dashboard")
-        messages.error(request, "電郵或密碼錯誤")
+        messages.error(request, "Invalid email or password")
         return redirect("accounts:login")
     return render(request, "accounts/login.html")
 
@@ -26,7 +26,7 @@ def login(request):
 def logout(request):
     if request.method == "POST":
         auth.logout(request)
-        messages.info(request, "已登出")
+        messages.info(request, "Logged out")
     return redirect("home")
 
 
@@ -40,13 +40,13 @@ def register(request):
         password2 = request.POST.get("password2", "")
 
         if password != password2:
-            messages.error(request, "兩次密碼不一致")
+            messages.error(request, "Passwords do not match")
             return render(request, "accounts/register.html")
         if User.objects.filter(username=username).exists():
-            messages.error(request, "用戶名稱已被使用")
+            messages.error(request, "Username already taken")
             return render(request, "accounts/register.html")
         if User.objects.filter(email=email).exists():
-            messages.error(request, "電郵已被使用")
+            messages.error(request, "Email already registered")
             return render(request, "accounts/register.html")
 
         User.objects.create_user(
@@ -56,7 +56,7 @@ def register(request):
             first_name=first_name,
             last_name=last_name,
         )
-        messages.success(request, "註冊成功，請登入")
+        messages.success(request, "Registration successful. Please log in.")
         return redirect("accounts:login")
 
     return render(request, "accounts/register.html")
