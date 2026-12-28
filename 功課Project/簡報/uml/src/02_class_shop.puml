@@ -58,8 +58,8 @@ Order "1" -- "0..*" PaymentGateway : 付款紀錄
 Order "1" -- "0..1" Delivery : 配送
 
 note bottom of Product
-  sale 出現在學員成品售賣
-  share 出現在學員成品分享
+  售賣頁顯示 sale
+  分享頁顯示 share
 end note
 note bottom of Order
   購物車先存在 session

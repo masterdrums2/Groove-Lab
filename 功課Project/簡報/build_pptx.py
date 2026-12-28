@@ -120,6 +120,17 @@ def fit_picture(slide, path, left, top, max_w, max_h):
     slide.shapes.add_picture(str(path), int(x), int(y), int(pic_w), int(pic_h))
 
 
+def side_photo_slide(prs, blank, page, title, subtitle, bullets, image, note, total):
+    s = prs.slides.add_slide(blank)
+    fill_slide(s)
+    add_title(s, title, subtitle)
+    add_bullets(s, bullets, Inches(0.55), Inches(1.5), Inches(7.3), Inches(5.2), 20, spacing=12)
+    fit_picture(s, image, Inches(8.15), Inches(1.5), Inches(4.6), Inches(5.1))
+    add_footer(s, page, total)
+    add_notes(s, note)
+    return s
+
+
 def card(slide, left, top, width, height, title, body):
     shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height)
     shape.fill.solid()
@@ -138,6 +149,8 @@ def build():
         sld_sz.set("type", "screen16x9")
     blank = prs.slide_layouts[6]
 
+    total = 15
+
     # 1 cover
     s = prs.slides.add_slide(blank)
     fill_slide(s, ACCENT)
@@ -146,41 +159,36 @@ def build():
     add_text(s, "Django 小組專題簡報", Inches(0.7), Inches(3.5), Inches(7.2), Inches(0.4), 18, False, WHITE)
     add_text(s, "請改成組員姓名", Inches(0.7), Inches(5.5), Inches(7.2), Inches(0.4), 18, False, CREAM)
     add_text(s, "2026 年 12 月", Inches(0.7), Inches(6.0), Inches(7.2), Inches(0.35), 16, False, CREAM)
-    s.shapes.add_picture(str(IMG / "craft_cny.jpg"), Inches(8.3), Inches(1.15), Inches(4.4), Inches(5.2))
-    add_notes(s, "開場：介紹網站名稱、主題，同埋三位組員。講明今日會示範網站，並用 UML 解釋系統。")
+    fit_picture(s, IMG / "craft_cny.png", Inches(8.2), Inches(1.2), Inches(4.5), Inches(5.1))
+    add_notes(s, "開場：介紹網站名稱、主題，同埋三位組員。今日主要示範網站點用：睇課程、報名、買成品、轉數快付款。UML 放喺後面，老師問先講。")
 
     # 2 background
-    s = prs.slides.add_slide(blank)
-    fill_slide(s)
-    add_title(s, "背景", "社區手作班同成品，而家多數仍靠即時通訊同表格處理")
-    add_bullets(
-        s,
+    side_photo_slide(
+        prs,
+        blank,
+        2,
+        "背景",
+        "社區手作班同成品，而家多數仍靠即時通訊同表格處理",
         [
             "學員要睇課程資料、名額，同埋自己有冇報名成功。",
             "導師同機構要集中管理開班資料。",
             "學員成品有兩類：可以購買的售賣品，同埋只作展示的分享作品。",
             "付款跟香港習慣，使用轉數快，再由管理員確認收款。",
         ],
-        Inches(0.55),
-        Inches(1.5),
-        Inches(7.4),
-        Inches(4.8),
-        20,
-        spacing=14,
+        IMG / "craft_workshop.png",
+        "用一兩句講問題：報名同賣成品如果分散處理，資料容易亂。網站將課程、報名、成品同訂單放埋一齊。",
+        total,
     )
-    s.shapes.add_picture(str(IMG / "craft_workshop.jpg"), Inches(8.2), Inches(1.55), Inches(4.6), Inches(4.9))
-    add_footer(s, 2)
-    add_notes(s, "用一兩句講問題：報名同賣成品如果分散處理，資料容易亂。網站將課程、報名、成品同訂單放埋一齊。")
 
     # 3 goals
     s = prs.slides.add_slide(blank)
     fill_slide(s)
-    add_title(s, "系統目標")
-    card(s, Inches(0.5), Inches(1.85), Inches(3.9), Inches(3.3), "公開瀏覽", "未登入都可以睇首頁、課程、最新消息、參加組織、成品售賣同分享，亦可以先將售賣品加入購物車。")
-    card(s, Inches(4.7), Inches(1.85), Inches(3.9), Inches(3.3), "會員操作", "登入後可以報名、取消報名、查看用戶中心的報名同訂單，並為購物車結帳。")
-    card(s, Inches(8.9), Inches(1.85), Inches(3.9), Inches(3.3), "後台管理", "管理員可以新增、修改、上架或下架課程同商品。收到轉數快之後，再確認訂單。")
-    add_footer(s, 3)
-    add_notes(s, "強調三層：訪客睇、學員做、管理員管。")
+    add_title(s, "網站做咩", "訪客可以先睇，學員登入後先操作，管理員負責管理")
+    card(s, Inches(0.5), Inches(1.85), Inches(3.9), Inches(3.6), "訪客", "未登入都可以睇首頁、課程、最新消息、參加組織、成品售賣同分享，亦可以先將售賣品加入購物車。")
+    card(s, Inches(4.7), Inches(1.85), Inches(3.9), Inches(3.6), "學員", "登入後可以報名、取消報名、查看用戶中心的報名同訂單，並為購物車結帳。")
+    card(s, Inches(8.9), Inches(1.85), Inches(3.9), Inches(3.6), "管理員", "可以新增、修改、上架或下架課程同商品。收到轉數快之後，再確認訂單。")
+    add_footer(s, 3, total)
+    add_notes(s, "強調三層：訪客睇、學員做、管理員管。之後幾頁就按呢個次序示範。")
 
     # 4 pages
     s = prs.slides.add_slide(blank)
@@ -212,62 +220,76 @@ def build():
         shape.line.color.rgb = ACCENT
         add_text(s, num, left + Inches(0.15), top + Inches(0.28), Inches(0.5), Inches(0.45), 20, True, ACCENT)
         add_text(s, name, left + Inches(0.7), top + Inches(0.3), Inches(2.1), Inches(0.45), 18, True, INK)
-    add_footer(s, 4)
+    add_footer(s, 4, total)
     add_notes(s, "如果老師問有幾多頁，講 12 頁：首頁、註冊、登入、課程列表、課程詳情、用戶中心、管理後台、學員成品售賣、學員成品分享、購物車、付款頁、最新消息。參加組織可以另外示範，但唔好計入呢 12 頁。Navbar 同 footer 係共用元件。")
 
-    # 5 division
-    s = prs.slides.add_slide(blank)
-    fill_slide(s)
-    add_title(s, "分工", "請改成真實組員姓名")
-    card(s, Inches(0.5), Inches(1.85), Inches(4.0), Inches(3.4), "組員 A", "首頁、課程列表、課程詳情、用戶中心、管理後台、學員成品售賣、學員成品分享、購物車、付款頁、最新消息。")
-    card(s, Inches(4.7), Inches(1.85), Inches(4.0), Inches(3.4), "組員 B", "註冊、登入、導覽列、頁尾。")
-    card(s, Inches(8.9), Inches(1.85), Inches(4.0), Inches(3.4), "組員 C", "請改成真實姓名。如果尚未交出成品，不要寫成已經完成。")
-    add_footer(s, 5)
-    add_notes(s, "講分工時只講已完成的頁。唔好將未完成功能講成已經做好。")
-
-    # 6-11 UML
-    uml_slides = [
-        (6, "用例圖", "邊個角色可以使用邊啲功能", UML / "01_use_case.png", "訪客可以瀏覽同用購物車。報名、用戶中心、結帳同後台管理都要先登入。"),
-        (7, "類別圖：帳戶與課程", "角色分為學生、導師、管理員", UML / "02_class_course.png", "一個課程屬於一個機構，可以有一位導師。學員報名後產生 Enrollment。最新消息 News 獨立存放，沒有連到課程。"),
-        (8, "類別圖：商品與訂單", "售賣、分享、訂單同付款紀錄", UML / "02_class_shop.png", "Product 用 listing_type 分開售賣同分享。購物車先存在 session，登入結帳後先寫入 Order。"),
-        (9, "序列圖：報名興趣班", "由打開課程詳情，到用戶中心見到報名", UML / "03_sequence_enroll.png", "未登入會先去登入頁。已取消的報名再報，系統會重新啟用同一筆紀錄。取消報名會把狀態改成已取消。"),
-        (10, "序列圖：購物車及轉數快", "由加入購物車，到管理員確認收款", UML / "04_sequence_pay.png", "未登入都可以加入購物車。結帳先要登入。付款按鈕會打開恆生網上理財，金額同收款資料要自己輸入。管理員其後確認收款。"),
-    ]
-    for page, title, subtitle, image, note in uml_slides:
-        s = prs.slides.add_slide(blank)
-        fill_slide(s)
-        add_title(s, title, subtitle)
-        fit_picture(s, image, Inches(0.4), Inches(1.22), Inches(12.5), Inches(5.7))
-        add_footer(s, page)
-        add_notes(s, note)
-
-    # 11 architecture, diagram beside the explanation so the boxes stay readable
-    s = prs.slides.add_slide(blank)
-    fill_slide(s)
-    add_title(s, "系統架構圖", "瀏覽器、Django、PostgreSQL 如何合作")
-    add_bullets(
-        s,
+    # 5-8 project walkthrough
+    side_photo_slide(
+        prs,
+        blank,
+        5,
+        "興趣班報名",
+        "由睇課程，到用戶中心確認報名",
         [
-            "使用者用瀏覽器打開網站。",
-            "Django 依 URLs 交給 Views。",
-            "Views 讀寫 Models。",
-            "Templates 把頁面交回瀏覽器。",
-            "資料存在 PostgreSQL。",
-            "付款時另開恆生網上理財。",
-            "Admin 後台直接管理 Models。",
+            "未登入都可以睇課程列表同課程詳情。",
+            "詳情頁會顯示日期、地點、名額同價錢。",
+            "報名要先登入。報名後，用戶中心睇到狀態。",
+            "學員可以取消報名。已取消的課程可以再報。",
         ],
-        Inches(0.45),
-        Inches(1.4),
-        Inches(5.3),
-        Inches(5.4),
-        18,
-        spacing=8,
+        IMG / "craft_cny.png",
+        "示範時打開課程列表，再入一班詳情。講完未登入都可以睇，然後登入報名，最後去用戶中心指出報名紀錄。右邊張相可以換成課程頁截圖。",
+        total,
     )
-    fit_picture(s, UML / "05_architecture.png", Inches(5.7), Inches(1.25), Inches(7.2), Inches(5.7))
-    add_footer(s, 11)
-    add_notes(s, "使用者經瀏覽器進入 Django。Views 讀 Models，Templates 回傳頁面。資料存在 PostgreSQL。真正過數在銀行完成。")
+    side_photo_slide(
+        prs,
+        blank,
+        6,
+        "學員成品",
+        "售賣可以買，分享只作展示",
+        [
+            "學員成品售賣有價錢，可以加入購物車。",
+            "學員成品分享只作展示，價錢可以留空。",
+            "未登入都可以瀏覽呢兩頁。",
+            "管理員可以在後台上架、修改或下架成品。",
+        ],
+        IMG / "craft_making.png",
+        "先打開售賣頁，指出價錢同加入購物車。再打開分享頁，講分享作品唔使填價錢。右邊張相可以換成售賣頁或者分享頁截圖。",
+        total,
+    )
+    side_photo_slide(
+        prs,
+        blank,
+        7,
+        "購物車同轉數快",
+        "未登入可以先放入購物車，結帳先要登入",
+        [
+            "未登入都可以將售賣品加入購物車。",
+            "結帳要先登入，之後先會建立訂單。",
+            "付款頁顯示訂單編號、金額同轉數快資料。",
+            "付款掣會打開恆生網上理財，收款由管理員確認。",
+        ],
+        IMG / "craft_workshop.png",
+        "示範加入購物車，登入後結帳。指住付款頁的訂單編號、金額同轉數快資料。講明金額同收款資料要自己輸入，管理員稍後先確認收款。",
+        total,
+    )
+    side_photo_slide(
+        prs,
+        blank,
+        8,
+        "管理後台",
+        "課程、商品、消息同收款都在這裡處理",
+        [
+            "新增、修改、上架或下架課程。",
+            "上架學員成品，並分開售賣同分享。",
+            "新增或修改最新消息。",
+            "收到轉數快之後，確認訂單已付款。",
+        ],
+        IMG / "craft_making.png",
+        "打開管理後台，示範改一班課程，再指出待確認的訂單。右邊張相可以換成後台截圖。",
+        total,
+    )
 
-    # 12 demo
+    # 9 demo
     s = prs.slides.add_slide(blank)
     fill_slide(s)
     add_title(s, "示範流程", "本機網址：http://127.0.0.1:8002/")
@@ -275,27 +297,36 @@ def build():
         s,
         [
             "打開首頁，再進入課程列表同課程詳情。",
-            "登入後報名，到用戶中心確認報名時間。",
+            "登入後報名，到用戶中心確認報名。",
             "打開學員成品售賣，加入購物車。",
             "登入後結帳，付款頁會顯示訂單同轉數快資料。",
             "打開學員成品分享，說明分享作品不需要價錢。",
-            "最後打開管理後台，展示課程同商品管理。",
+            "最後打開管理後台，展示課程、商品同確認收款。",
         ],
         Inches(0.55),
         Inches(1.5),
-        Inches(7.6),
+        Inches(12.2),
         Inches(5.2),
-        20,
+        22,
         spacing=12,
     )
-    s.shapes.add_picture(str(IMG / "craft_making.jpg"), Inches(8.4), Inches(1.6), Inches(4.4), Inches(4.8))
-    add_footer(s, 12)
-    add_notes(s, "示範前先開好 runserver 8002。每一步只講畫面見到的結果。")
+    add_footer(s, 9, total)
+    add_notes(s, "示範前先開好 runserver 8002。每一步只講畫面見到的結果。呢頁係簡報重點，時間唔夠就直接跟呢個次序示範。")
 
-    # 13 CRUD
+    # 10 division
     s = prs.slides.add_slide(blank)
     fill_slide(s)
-    add_title(s, "CRUD 對照", "網站入面資料可以新增、查看、修改、取消或下架")
+    add_title(s, "分工", "請改成真實組員姓名")
+    card(s, Inches(0.5), Inches(1.85), Inches(4.0), Inches(3.4), "組員 A", "首頁、課程列表、課程詳情、用戶中心、管理後台、學員成品售賣、學員成品分享、購物車、付款頁、最新消息。")
+    card(s, Inches(4.7), Inches(1.85), Inches(4.0), Inches(3.4), "組員 B", "註冊、登入、導覽列、頁尾。")
+    card(s, Inches(8.9), Inches(1.85), Inches(4.0), Inches(3.4), "組員 C", "請改成真實姓名。如果尚未交出成品，不要寫成已經完成。")
+    add_footer(s, 10, total)
+    add_notes(s, "講分工時只講已完成的頁。唔好將未完成功能講成已經做好。")
+
+    # 11 CRUD
+    s = prs.slides.add_slide(blank)
+    fill_slide(s)
+    add_title(s, "資料點樣管理", "課程、報名、商品、訂單同消息都可以新增、查看、修改")
     rows = [
         ("資料", "新增", "查看", "修改 / 取消"),
         ("課程", "後台新增課程", "課程列表、詳情", "後台修改或下架"),
@@ -322,32 +353,22 @@ def build():
             set_run_font(run, 16, r == 0 or c == 0, WHITE if r == 0 else INK)
             cell.fill.solid()
             cell.fill.fore_color.rgb = ACCENT if r == 0 else (CREAM if r % 2 else WHITE)
-    add_footer(s, 13)
-    add_notes(s, "如果老師問 CRUD，就指住呢張表講課程、報名、商品、訂單。")
+    add_footer(s, 11, total)
+    add_notes(s, "如果老師問資料點管理，就指住呢張表講課程、報名、商品、訂單。")
 
-    # 14 fixes
-    s = prs.slides.add_slide(blank)
-    fill_slide(s)
-    add_title(s, "製作時處理過的問題")
-    add_bullets(
-        s,
-        [
-            "最新消息同商品頁改為未登入都可以瀏覽。",
-            "購物車改為未登入都可以加入，結帳時先要求登入。",
-            "商品分成學員成品售賣同學員成品分享。",
-            "分享作品可以不填價錢。",
-            "已取消的課程再報名，系統會沿用同一筆報名紀錄。",
-            "付款頁集中顯示訂單編號、金額同轉數快資料，付款掣會打開恆生理財。",
-        ],
-        Inches(0.6),
-        Inches(1.5),
-        Inches(12.0),
-        Inches(5.2),
-        20,
-        spacing=12,
-    )
-    add_footer(s, 14)
-    add_notes(s, "揀兩三項你自己改過的講。例如未登入都可以睇商品同用購物車，或者付款頁會顯示訂單編號。")
+    # 12-14 UML, kept short because the presentation is about the site
+    uml_slides = [
+        (12, "用例圖", "邊個角色可以使用邊啲功能", UML / "01_use_case.png", "呢頁只係交代角色。訪客可以瀏覽同用購物車。報名、用戶中心、結帳同後台管理都要先登入。"),
+        (13, "類別圖：帳戶與課程", "角色分為學生、導師、管理員", UML / "02_class_course.png", "一個課程屬於一個機構，可以有一位導師。學員報名後產生報名紀錄。"),
+        (14, "類別圖：商品與訂單", "售賣、分享、訂單同付款紀錄", UML / "02_class_shop.png", "商品用售賣或分享分開。購物車先暫存，登入結帳後先寫入訂單。"),
+    ]
+    for page, title, subtitle, image, note in uml_slides:
+        s = prs.slides.add_slide(blank)
+        fill_slide(s)
+        add_title(s, title, subtitle)
+        fit_picture(s, image, Inches(0.4), Inches(1.22), Inches(12.5), Inches(5.7))
+        add_footer(s, page, total)
+        add_notes(s, note)
 
     # 15 close
     s = prs.slides.add_slide(blank)
@@ -366,7 +387,7 @@ def build():
     )
     add_text(s, "多謝。歡迎提問。", Inches(0.7), Inches(4.6), Inches(12), Inches(0.6), 28, True, WHITE)
     add_text(s, "示範網址  http://127.0.0.1:8002/", Inches(0.7), Inches(5.5), Inches(12), Inches(0.4), 18, False, CREAM)
-    add_notes(s, "收結後停一停，等老師提問。如果問 UML，就返去用例圖或者類別圖。")
+    add_notes(s, "收結後停一停，等老師提問。如果問 UML，就返去第 12 至 14 頁。")
 
     prs.save(OUT)
     print(OUT)
