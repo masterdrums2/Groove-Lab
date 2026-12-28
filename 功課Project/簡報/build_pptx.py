@@ -237,7 +237,7 @@ def build():
         s = prs.slides.add_slide(blank)
         fill_slide(s)
         add_title(s, title, subtitle)
-        fit_picture(s, image, Inches(0.25), Inches(1.15), Inches(12.85), Inches(5.85))
+        fit_picture(s, image, Inches(0.4), Inches(1.22), Inches(12.5), Inches(5.7))
         add_footer(s, page)
         add_notes(s, note)
 

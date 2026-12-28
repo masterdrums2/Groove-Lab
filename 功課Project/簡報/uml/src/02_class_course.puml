@@ -4,9 +4,9 @@ skinparam shadowing false
 skinparam defaultFontName "Noto Sans CJK TC"
 skinparam defaultFontSize 18
 skinparam classAttributeIconSize 0
-skinparam nodesep 45
-skinparam ranksep 50
-skinparam padding 4
+skinparam nodesep 55
+skinparam ranksep 60
+skinparam padding 10
 skinparam class {
   BackgroundColor #FFF8F1
   BorderColor #8C4A32
