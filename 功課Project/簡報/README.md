@@ -11,7 +11,7 @@
 
 1. 先下載檔案，唔好喺 GitHub 網頁直接預覽
 2. 有 PowerPoint：打開 `手作社_簡報.pptx`
-3. Mac 冇 PowerPoint：用 Keynote 打開 `手作社_簡報.pptx`
+3. Mac 用 Keynote：下載新檔後，右鍵 → 打開方式 → Keynote。如果見到 format invalid，刪除舊檔再重新下載
 4. 只想睇或者播放：用「預覽」、Chrome 或 Safari 打開 `手作社_簡報.pdf`
 5. 封面同分工頁寫住「請改成組員姓名」，改成真實姓名
 6. 用 pptx 簡報時打開「備忘稿」，每頁下面有講稿

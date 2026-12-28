@@ -133,6 +133,9 @@ def build():
     prs = Presentation()
     prs.slide_width = SLIDE_W
     prs.slide_height = SLIDE_H
+    sld_sz = prs.element.find(qn("p:sldSz"))
+    if sld_sz is not None:
+        sld_sz.set("type", "screen16x9")
     blank = prs.slide_layouts[6]
 
     # 1 cover
