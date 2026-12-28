@@ -1,0 +1,68 @@
+@startuml 02_class_shop
+skinparam backgroundColor #FFFcf7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam nodesep 36
+skinparam ranksep 42
+skinparam class {
+  BackgroundColor #FFF8F1
+  BorderColor #8C4A32
+  FontColor #3B2A22
+  HeaderBackgroundColor #8C4A32
+  HeaderFontColor #FFFFFF
+  FontSize 16
+}
+
+class CustomUser {
+  +username
+  +role
+}
+class Course {
+  +title
+}
+class Product {
+  +name
+  +product_type
+  +listing_type : 售賣 / 分享
+  +price : 分享可留空
+  +stock
+  +is_active
+}
+class Order {
+  +status : 待付款 / 已付款 / 已取消 / 已完成
+  +total_amount
+  +created_at
+}
+class OrderItem {
+  +quantity
+  +unit_price
+}
+class PaymentGateway {
+  +provider
+  +amount
+  +status
+}
+class Delivery {
+  +recipient_name
+  +shipping_address
+  +status
+}
+
+CustomUser "1" -- "0..*" Order : 下單
+Course "0..1" -- "0..*" Product : 關聯成品
+Order "1" -- "1..*" OrderItem : 包含
+Product "0..1" -- "0..*" OrderItem : 商品項目
+Order "1" -- "0..*" PaymentGateway : 付款紀錄
+Order "1" -- "0..1" Delivery : 配送
+
+note bottom of Product
+  售賣頁顯示 sale
+  分享頁顯示 share
+end note
+note bottom of Order
+  購物車先存在 session
+  登入結帳後先寫入 Order
+end note
+@enduml

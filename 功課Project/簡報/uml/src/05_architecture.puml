@@ -1,0 +1,40 @@
+@startuml 05_architecture
+skinparam backgroundColor #FFFcf7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 18
+skinparam componentStyle rectangle
+skinparam nodesep 24
+skinparam ranksep 22
+skinparam component {
+  BackgroundColor #F4E6D4
+  BorderColor #8C4A32
+  FontColor #3B2A22
+  FontSize 16
+}
+
+actor "使用者" as User
+component "瀏覽器" as Browser
+component "恆生網上理財" as Bank
+component "URLs" as URL
+component "Views" as Views
+component "Templates" as Tpl
+component "Models" as Models
+component "Admin 後台" as Admin
+database "PostgreSQL" as DB
+
+User -down-> Browser : 打開網站
+Browser -left-> Bank : 付款另開分頁
+Browser -down-> URL : 請求
+URL -down-> Views
+Views -right-> Tpl : 產生頁面
+Tpl -up-> Browser : HTML
+Views -down-> Models : 讀寫
+Admin -left-> Models
+Models -down-> DB
+
+note right of Models
+  accounts、courses
+  product、new
+end note
+@enduml
