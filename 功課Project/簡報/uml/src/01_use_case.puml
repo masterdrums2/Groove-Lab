@@ -1,0 +1,44 @@
+@startuml 01_use_case
+skinparam backgroundColor #FFFcf7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 20
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam nodesep 20
+skinparam ranksep 36
+skinparam usecase {
+  BackgroundColor #F4E6D4
+  BorderColor #8C4A32
+  FontColor #3B2A22
+  FontSize 18
+}
+left to right direction
+
+actor "訪客" as Guest
+actor "學員" as Student
+actor "管理員" as Admin
+
+rectangle "手作社網站" {
+  usecase "瀏覽課程、消息、\n售賣與分享" as UC_Browse
+  usecase "管理購物車" as UC_Cart
+  usecase "註冊 / 登入" as UC_Auth
+  usecase "報名或取消興趣班" as UC_Enroll
+  usecase "查看用戶中心" as UC_Dash
+  usecase "結帳並查看轉數快" as UC_Pay
+  usecase "管理課程、商品" as UC_Admin
+}
+
+Guest --> UC_Browse
+Guest --> UC_Cart
+Guest --> UC_Auth
+Student --> UC_Enroll
+Student --> UC_Dash
+Student --> UC_Pay
+Admin --> UC_Admin
+
+UC_Enroll ..> UC_Auth : <<include>>
+UC_Dash ..> UC_Auth : <<include>>
+UC_Pay ..> UC_Auth : <<include>>
+UC_Admin ..> UC_Auth : <<include>>
+@enduml

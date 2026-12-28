@@ -1,0 +1,41 @@
+@startuml 04_sequence_pay
+skinparam backgroundColor #FFFcf7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 18
+skinparam sequence {
+  ArrowColor #8C4A32
+  LifeLineBorderColor #8C4A32
+  ParticipantBorderColor #8C4A32
+  ParticipantBackgroundColor #F4E6D4
+  ActorBorderColor #8C4A32
+  ParticipantFontSize 16
+  ActorFontSize 16
+}
+hide footbox
+
+actor "買家" as U
+participant "瀏覽器" as B
+participant "Product View" as V
+participant "Session" as Sess
+database "PostgreSQL" as DB
+actor "管理員" as A
+participant "恆生" as Bank
+
+U -> B : 售賣頁按加入購物車
+B -> V : POST 加入購物車
+V -> Sess : 商品數量 +1
+V --> B : 顯示購物車
+
+U -> B : 去結帳
+alt 未登入
+  V --> B : 轉去登入頁
+else 已登入
+  V -> Sess : 讀取購物車
+  V -> DB : 建立 Order 與 OrderItem\n狀態 = 待付款
+  V --> B : 顯示訂單編號、金額、轉數快
+end
+
+U -> Bank : 按付款，打開恆生理財
+A -> DB : 確認已收款，訂單改為已付款
+@enduml
