@@ -1,16 +1,21 @@
 # 手作社簡報
 
-檔案：`手作社_簡報.pptx`
+檔案：
+
+- `手作社_簡報.pptx`：可以改字、睇講稿
+- `手作社_簡報.pdf`：冇 PowerPoint 都可以打開同播放
 
 呢份簡報對應你本機的 `Group_project_products`，示範網址係 http://127.0.0.1:8002/
 
 ## 打開方法
 
-1. 下載 `手作社_簡報.pptx`
-2. 用 PowerPoint 或 Keynote 打開
-3. 封面同分工頁寫住「請改成組員姓名」，改成真實姓名
-4. 簡報時打開「備忘稿」，每頁下面有講稿
-5. 示範前先開 `python manage.py runserver 8002`
+1. 先下載檔案，唔好喺 GitHub 網頁直接預覽
+2. 有 PowerPoint：打開 `手作社_簡報.pptx`
+3. Mac 冇 PowerPoint：用 Keynote 打開 `手作社_簡報.pptx`
+4. 只想睇或者播放：用「預覽」、Chrome 或 Safari 打開 `手作社_簡報.pdf`
+5. 封面同分工頁寫住「請改成組員姓名」，改成真實姓名
+6. 用 pptx 簡報時打開「備忘稿」，每頁下面有講稿
+7. 示範前先開 `python manage.py runserver 8002`
 
 ## 簡報內容
 
