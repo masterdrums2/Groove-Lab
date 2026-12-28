@@ -182,7 +182,7 @@ def build():
     # 4 pages
     s = prs.slides.add_slide(blank)
     fill_slide(s)
-    add_title(s, "網站頁面", "示範時可按呢個次序打開")
+    add_title(s, "網站頁面", "作業計 12 頁；參加組織可以另外示範")
     pages = [
         ("1", "首頁"),
         ("2", "註冊"),
@@ -210,7 +210,7 @@ def build():
         add_text(s, num, left + Inches(0.15), top + Inches(0.28), Inches(0.5), Inches(0.45), 20, True, ACCENT)
         add_text(s, name, left + Inches(0.7), top + Inches(0.3), Inches(2.1), Inches(0.45), 18, True, INK)
     add_footer(s, 4)
-    add_notes(s, "如果老師問有幾多頁，就講呢 13 頁。Navbar 同 footer 係共用元件，唔另外計一頁。")
+    add_notes(s, "如果老師問有幾多頁，講 12 頁：首頁、註冊、登入、課程列表、課程詳情、用戶中心、管理後台、學員成品售賣、學員成品分享、購物車、付款頁、最新消息。參加組織可以另外示範，但唔好計入呢 12 頁。Navbar 同 footer 係共用元件。")
 
     # 5 division
     s = prs.slides.add_slide(blank)

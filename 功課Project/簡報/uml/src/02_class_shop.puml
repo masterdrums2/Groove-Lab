@@ -31,7 +31,7 @@ class Product {
   +is_active
 }
 class Order {
-  +status : 待付款 / 已付款 / 已取消
+  +status : 待付款 / 已付款 / 已取消 / 已完成
   +total_amount
   +created_at
 }
