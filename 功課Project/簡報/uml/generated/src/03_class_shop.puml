@@ -1,0 +1,101 @@
+@startuml 03_class_shop
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 15
+skinparam classAttributeIconSize 0
+skinparam nodesep 34
+skinparam ranksep 40
+skinparam class {
+  BackgroundColor #FFF8F1
+  BorderColor #8C4A32
+  FontColor #3B2A22
+  HeaderBackgroundColor #8C4A32
+  HeaderFontColor #FFFFFF
+  FontSize 13
+}
+
+class CustomUser {
+  +id
+  +username
+  +role
+}
+
+class Cart {
+  +id
+  +updated_at
+}
+
+class CartItem {
+  +id
+  +quantity
+}
+
+class Course {
+  +id
+  +title
+}
+
+class Product {
+  +id
+  +name
+  +product_type
+  +listing_type : 售賣 / 分享
+  +price
+  +stock
+  +courier
+  +is_active
+}
+
+class Order {
+  +id
+  +status : 待付款 / 已付款 / 已取消 / 已完成
+  +total_amount
+  +created_at
+}
+
+class OrderItem {
+  +id
+  +quantity
+  +unit_price
+}
+
+class PaymentGateway {
+  +id
+  +provider
+  +amount
+  +status
+  +paid_at
+}
+
+class Delivery {
+  +id
+  +recipient_name
+  +shipping_address
+  +status
+}
+
+CustomUser "1" -- "0..1" Cart : 登入後購物車
+Cart "1" *-- "0..*" CartItem : 購物車項目
+CartItem "0..*" -- "1" Product : 加入
+CustomUser "1" -- "0..*" Order : buyer
+Course "0..1" -- "0..*" Product : 關聯成品
+Order "1" *-- "1..*" OrderItem : 訂單明細
+OrderItem "0..*" -- "0..1" Product : 商品
+OrderItem "0..*" -- "0..1" Course : 課程項目
+Order "1" -- "0..*" PaymentGateway : 付款紀錄
+Order "1" -- "0..1" Delivery : 配送
+
+CustomUser -[hidden]right- Cart
+Cart -[hidden]right- CartItem
+Course -[hidden]right- Product
+Order -[hidden]down- OrderItem
+PaymentGateway -[hidden]right- Delivery
+
+note bottom of Cart
+  訪客購物車先存在 session
+  登入後合併到 Cart
+  結帳後先寫入 Order
+  付款紀錄用 order_id 指向訂單
+end note
+@enduml
