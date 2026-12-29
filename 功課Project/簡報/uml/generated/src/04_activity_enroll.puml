@@ -1,0 +1,40 @@
+@startuml 04_activity_enroll
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 15
+skinparam rectangle {
+  BackgroundColor #F4E6D4
+  BorderColor #8C4A32
+  FontColor #3B2A22
+}
+skinparam nodesep 18
+skinparam ranksep 28
+
+rectangle "開始" as Start
+rectangle "打開課程詳情" as A
+rectangle "未登入就先登入" as B
+rectangle "檢查截止日期" as C
+rectangle "檢查是否已報名" as D
+rectangle "檢查開放同名額" as E
+rectangle "寫入待確認報名" as F
+rectangle "管理員確認\n或會員取消" as G
+rectangle "用戶中心查看" as H
+rectangle "結束" as Stop
+
+Start -right-> A
+A -right-> B
+B -right-> C
+C -right-> D
+D -down-> E
+E -left-> F
+F -left-> G
+G -left-> H
+H -left-> Stop
+
+note bottom of E
+  已截止、已報名、未開放或已滿額就停止
+  未開放或已滿額會寫入已取消
+  已取消之後可以再預約
+end note
+@enduml

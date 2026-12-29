@@ -1,0 +1,97 @@
+@startuml 03_class_shop
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam nodesep 48
+skinparam ranksep 42
+skinparam class {
+  BackgroundColor #FFF8F1
+  BorderColor #8C4A32
+  FontColor #3B2A22
+  HeaderBackgroundColor #8C4A32
+  HeaderFontColor #FFFFFF
+  FontSize 12
+}
+
+class CustomUser {
+  +id
+  +username
+}
+
+class Cart {
+  +id
+  +updated_at
+}
+
+class CartItem {
+  +id
+  +quantity
+}
+
+class Product {
+  +id
+  +name
+  +listing_type
+  +price
+  +stock
+}
+
+class Course {
+  +id
+  +title
+}
+
+class Order {
+  +id
+  +status
+  +total_amount
+}
+
+class OrderItem {
+  +id
+  +quantity
+  +unit_price
+}
+
+class PaymentGateway {
+  +id
+  +provider
+  +status
+}
+
+class Delivery {
+  +id
+  +shipping_address
+  +status
+}
+
+CustomUser "1" -- "0..1" Cart : 登入後
+Cart "1" *-- "0..*" CartItem
+CartItem "0..*" -- "1" Product
+Course "0..1" -- "0..*" Product
+CustomUser "1" -- "0..*" Order : buyer
+Order "1" *-- "1..*" OrderItem : 明細
+OrderItem "0..*" -- "0..1" Product : 商品
+OrderItem "0..*" -- "0..1" Course : 課程
+Order "1" -- "0..*" PaymentGateway : 付款
+Order "1" -- "0..1" Delivery : 配送
+
+CustomUser -[hidden]right- Cart
+Cart -[hidden]right- CartItem
+CartItem -[hidden]right- Product
+Product -[hidden]right- Course
+Order -[hidden]right- OrderItem
+OrderItem -[hidden]right- PaymentGateway
+PaymentGateway -[hidden]right- Delivery
+CustomUser -[hidden]down- Order
+Product -[hidden]down- OrderItem
+
+note bottom of Delivery
+  訂單：待付款 / 已付款 / 已取消 / 已完成
+  付款：已發起 / 付款成功 / 付款失敗 / 已退款
+  訪客購物車先存在 session，登入後合併到 Cart
+  結帳寫入 Order，同時建立 PaymentGateway
+end note
+@enduml

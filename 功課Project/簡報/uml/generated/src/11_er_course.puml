@@ -1,0 +1,87 @@
+@startuml 11_er_course
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 14
+skinparam linetype ortho
+skinparam nodesep 46
+skinparam ranksep 50
+skinparam class {
+  BackgroundColor #FFF8F1
+  BorderColor #8C4A32
+  FontColor #3B2A22
+  HeaderBackgroundColor #8C4A32
+  HeaderFontColor #FFFFFF
+}
+hide circle
+hide methods
+
+entity "accounts_customuser" as User {
+  * id : PK
+  --
+  username
+  role
+}
+
+entity "courses_tutor" as Tutor {
+  * id : PK
+  --
+  user_id : FK
+  name
+}
+
+entity "courses_course" as Course {
+  * id : PK
+  --
+  organization_id : FK
+  tutor_id : FK
+  title
+  registration_deadline
+}
+
+entity "courses_organization" as Org {
+  * id : PK
+  --
+  name
+}
+
+entity "courses_enrollment" as Enroll {
+  * id : PK
+  --
+  student_id : FK
+  course_id : FK
+  status
+}
+
+entity "courses_feedback" as Feedback {
+  * id : PK
+  --
+  user_id : FK
+  message
+}
+
+entity "courses_news" as News {
+  * id : PK
+  --
+  title
+  is_published
+}
+
+User ||--o| Tutor
+Tutor ||--o{ Course
+Org ||--o{ Course
+User ||--o{ Enroll
+Course ||--o{ Enroll
+User ||--o{ Feedback
+
+User -[hidden]right- Tutor
+Tutor -[hidden]right- Course
+Course -[hidden]right- Org
+User -[hidden]down- Enroll
+Tutor -[hidden]down- Feedback
+Course -[hidden]down- News
+
+note bottom of News
+  消息表沒有會員外鍵
+end note
+@enduml

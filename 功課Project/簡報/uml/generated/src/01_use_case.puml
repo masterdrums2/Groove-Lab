@@ -1,0 +1,53 @@
+@startuml 01_use_case
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 15
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam nodesep 18
+skinparam ranksep 28
+skinparam usecase {
+  BackgroundColor #F4E6D4
+  BorderColor #8C4A32
+  FontColor #3B2A22
+  FontSize 13
+}
+left to right direction
+
+actor "訪客" as Guest
+actor "會員" as Member
+actor "管理員" as Admin
+
+rectangle "CraftLink 手作社" {
+  usecase "註冊 / 登入" as UCAuth
+  usecase "瀏覽課程、組織與消息" as UC1
+  usecase "瀏覽成品售賣與分享" as UC2
+  usecase "管理購物車" as UC3
+  usecase "提交意見回饋" as UC4
+  usecase "預約或取消興趣班" as UC5
+  usecase "結帳並查看轉數快" as UC6
+  usecase "查詢報名與訂單" as UC7
+  usecase "管理課程、導師與組織" as UC8
+  usecase "確認報名與付款" as UC9
+  usecase "管理商品與配送" as UC10
+  usecase "發布消息" as UC11
+}
+
+Guest --> UCAuth
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+Guest --> UC4
+
+Member --> UC5
+Member --> UC6
+Member --> UC7
+
+Admin --> UC8
+Admin --> UC9
+Admin --> UC10
+Admin --> UC11
+
+caption 預約、結帳、查詢報名與訂單，以及管理員功能都要先登入。購物車未登入都可以用。
+@enduml

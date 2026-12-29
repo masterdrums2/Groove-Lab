@@ -1,0 +1,24 @@
+@startuml 08_state_enrollment
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 16
+skinparam state {
+  BackgroundColor #F4E6D4
+  BorderColor #8C4A32
+  FontColor #3B2A22
+}
+
+[*] --> 待確認 : 會員提交預約
+待確認 --> 已報名成功 : 管理員確認
+已報名成功 --> [*]
+已報名成功 --> 已取消 : 會員取消
+待確認 --> 已取消 : 取消
+已取消 --> 待確認 : 再次預約
+已取消 --> [*]
+
+note right of 已取消
+  課程未開放或已滿額時
+  系統也會寫入已取消
+end note
+@enduml

@@ -1,0 +1,19 @@
+@startuml 10_state_payment
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 16
+skinparam state {
+  BackgroundColor #F4E6D4
+  BorderColor #8C4A32
+  FontColor #3B2A22
+}
+
+[*] --> 已發起 : 結帳建立付款紀錄
+已發起 --> 付款成功 : 管理員確認轉數快
+已發起 --> 付款失敗 : 付款未完成
+付款成功 --> 已退款 : 退款
+付款失敗 --> [*]
+已退款 --> [*]
+付款成功 --> [*]
+@enduml

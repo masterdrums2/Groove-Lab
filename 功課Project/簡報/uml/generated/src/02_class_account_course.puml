@@ -1,0 +1,99 @@
+@startuml 02_class_account_course
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 15
+skinparam classAttributeIconSize 0
+skinparam nodesep 36
+skinparam ranksep 42
+skinparam class {
+  BackgroundColor #FFF8F1
+  BorderColor #8C4A32
+  FontColor #3B2A22
+  HeaderBackgroundColor #8C4A32
+  HeaderFontColor #FFFFFF
+  FontSize 13
+}
+
+class Organization {
+  +id
+  +name
+  +description
+  +organization_image
+}
+
+class Tutor {
+  +id
+  +name
+  +bio
+  +user
+}
+
+class Course {
+  +id
+  +title
+  +location
+  +price
+  +capacity
+  +registration_deadline
+  +start_time
+  +end_time
+  +is_active
+}
+
+class Enrollment {
+  +id
+  +status : 待確認／待付款 / 已報名成功 / 已取消
+  +enrolled_at
+}
+
+class CustomUser {
+  +id
+  +username
+  +email
+  +phone
+  +role : 學生 / 導師 / 管理員
+  +is_staff
+  +is_superuser
+  +date_joined
+}
+
+class AdminAccount <<role>> {
+  role = admin
+  或 is_staff / is_superuser
+}
+
+class News {
+  +id
+  +title
+  +date_label
+  +summary
+  +is_published
+}
+
+Organization "1" -- "0..*" Course : 開辦
+Tutor "0..1" -- "0..*" Course : 授課
+Course "1" -- "0..*" Enrollment : 接受
+CustomUser "1" -- "0..*" Enrollment : 報名 student
+
+CustomUser <|-- AdminAccount : 同一張帳號表
+CustomUser ..> News : 瀏覽
+AdminAccount ..> News : 發布
+
+Organization -[hidden]right- Tutor
+CustomUser -[hidden]right- News
+AdminAccount -[hidden]right- News
+Course -[hidden]down- Enrollment
+Enrollment -[hidden]down- CustomUser
+
+note bottom of AdminAccount
+  管理員不是另一張資料表
+  例如 spy3：is_staff = True
+  Tutor.user 可連回帳號
+end note
+
+note bottom of News
+  虛線是使用關係
+  消息表沒有會員外鍵
+end note
+@enduml
