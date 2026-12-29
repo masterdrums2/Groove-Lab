@@ -2,16 +2,16 @@
 skinparam backgroundColor #FFFCF7
 skinparam shadowing false
 skinparam defaultFontName "Noto Sans CJK TC"
-skinparam defaultFontSize 16
+skinparam defaultFontSize 15
 skinparam actorStyle awesome
 skinparam packageStyle rectangle
-skinparam nodesep 16
-skinparam ranksep 24
+skinparam nodesep 18
+skinparam ranksep 28
 skinparam usecase {
   BackgroundColor #F4E6D4
   BorderColor #8C4A32
   FontColor #3B2A22
-  FontSize 14
+  FontSize 13
 }
 left to right direction
 
@@ -20,46 +20,34 @@ actor "會員" as Member
 actor "管理員" as Admin
 
 rectangle "CraftLink 手作社" {
-  usecase "UC1 瀏覽課程、組織與消息" as UC1
-  usecase "UC3 瀏覽成品售賣與分享" as UC3
-  usecase "UC4 管理購物車" as UCCart
-  usecase "UC6 提交意見回饋" as UC6
   usecase "註冊 / 登入" as UCAuth
-  usecase "UC2 預約或取消興趣班" as UC2
-  usecase "UC4 結帳並查看轉數快" as UC4
-  usecase "UC5 查詢報名與訂單" as UC5
-  usecase "UC7 管理課程、導師與組織" as UC7
-  usecase "UC8 審核課程報名紀錄" as UC8
-  usecase "UC9 管理商品、訂單與支付" as UC9
-  usecase "UC10 發布消息與追蹤操作日誌" as UC10
+  usecase "瀏覽課程、組織與消息" as UC1
+  usecase "瀏覽成品售賣與分享" as UC2
+  usecase "管理購物車" as UC3
+  usecase "提交意見回饋" as UC4
+  usecase "預約或取消興趣班" as UC5
+  usecase "結帳並查看轉數快" as UC6
+  usecase "查詢報名與訂單" as UC7
+  usecase "管理課程、導師與組織" as UC8
+  usecase "確認報名與付款" as UC9
+  usecase "管理商品與配送" as UC10
+  usecase "發布消息" as UC11
 }
 
+Guest --> UCAuth
 Guest --> UC1
+Guest --> UC2
 Guest --> UC3
-Guest --> UCCart
-Guest --> UC6
+Guest --> UC4
 
-Member --> UC2
-Member --> UC4
 Member --> UC5
+Member --> UC6
+Member --> UC7
 
-Admin --> UC7
 Admin --> UC8
 Admin --> UC9
 Admin --> UC10
+Admin --> UC11
 
-UC2 ..> UCAuth : <<include>>
-UC4 ..> UCAuth : <<include>>
-UC5 ..> UCAuth : <<include>>
-UC7 ..> UCAuth : <<include>>
-UC8 ..> UCAuth : <<include>>
-UC9 ..> UCAuth : <<include>>
-UC10 ..> UCAuth : <<include>>
-
-note bottom of Member
-  會員也可以做訪客的
-  UC1、UC3、購物車、UC6
-  註冊 / 登入人人可用
-  簡報 UC4 包含購物車同結帳
-end note
+caption 預約、結帳、查詢報名與訂單，以及管理員功能都要先登入。購物車未登入都可以用。
 @enduml

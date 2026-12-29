@@ -1,0 +1,43 @@
+@startuml 06_sequence_enroll
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 14
+skinparam sequence {
+  ArrowColor #8C4A32
+  LifeLineBorderColor #8C4A32
+  ParticipantBorderColor #8C4A32
+  ParticipantBackgroundColor #F4E6D4
+  ActorBorderColor #8C4A32
+}
+hide footbox
+
+actor "會員" as Member
+participant "瀏覽器" as Browser
+participant "Courses View" as View
+database "PostgreSQL" as DB
+participant "後台" as Backend
+actor "管理員" as Admin
+
+Member -> Browser : 打開課程詳情
+Browser -> View : GET 課程頁
+View -> DB : 讀取 Course
+View --> Browser : 顯示詳情
+
+Member -> Browser : 按預約
+Browser -> View : POST 報名
+alt 未登入
+  View --> Browser : 提示先登入
+else 已登入
+  View -> DB : 檢查截止日期、是否已報、名額
+  View -> DB : 寫入 Enrollment\n狀態 = 待確認／待付款
+  View --> Browser : 轉去用戶中心
+end
+
+Admin -> Backend : 確認報名
+Backend -> DB : status = 已報名成功
+
+Member -> Browser : 取消報名
+Browser -> View : POST 取消
+View -> DB : status = 已取消
+@enduml

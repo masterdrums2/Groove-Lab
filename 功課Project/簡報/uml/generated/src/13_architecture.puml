@@ -1,0 +1,48 @@
+@startuml 13_architecture
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 15
+skinparam componentStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 42
+skinparam component {
+  BackgroundColor #F4E6D4
+  BorderColor #8C4A32
+  FontColor #3B2A22
+}
+skinparam database {
+  BackgroundColor #FFF8F1
+  BorderColor #8C4A32
+}
+
+actor "訪客 / 會員" as User
+actor "管理員" as Admin
+component "瀏覽器" as Browser
+component "恆生網上理財" as Bank
+component "URLs" as URL
+component "Views" as Views
+component "Templates" as Tpl
+component "Session 購物車" as SessionCart
+component "Models" as Models
+component "Django Admin" as DjangoAdmin
+database "PostgreSQL" as DB
+
+User -down-> Browser
+Admin -down-> Browser
+Admin -down-> DjangoAdmin
+Browser -right-> Bank : 轉數快付款
+Browser -down-> URL
+URL -down-> Views
+Views -right-> Tpl
+Tpl -up-> Browser
+Views -left-> SessionCart
+Views -down-> Models
+DjangoAdmin -right-> Models
+Models -down-> DB
+
+User -[hidden]right- Admin
+SessionCart -[hidden]right- Views
+DjangoAdmin -[hidden]left- Models
+DjangoAdmin -[hidden]down- DB
+@enduml

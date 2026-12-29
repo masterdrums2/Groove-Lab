@@ -1,0 +1,36 @@
+@startuml 05_activity_checkout
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 15
+skinparam rectangle {
+  BackgroundColor #F4E6D4
+  BorderColor #8C4A32
+  FontColor #3B2A22
+}
+skinparam nodesep 16
+skinparam ranksep 26
+
+rectangle "開始" as Start
+rectangle "瀏覽售賣成品" as A
+rectangle "加入購物車" as B
+rectangle "未登入就先登入" as C
+rectangle "建立待付款訂單" as D
+rectangle "建立已發起付款" as E
+rectangle "顯示轉數快" as F
+rectangle "恆生轉帳" as G
+rectangle "管理員確認付款\n訂單改為已付款" as H
+rectangle "結束" as Stop
+
+Start -right-> A
+A -right-> B
+B -right-> C
+C -right-> D
+D -down-> E
+E -left-> F
+F -left-> G
+G -left-> H
+H -left-> Stop
+
+caption 未登入的購物車存在 session，登入後合併到 Cart。分享作品只展示，不加入購物車。未確認前訂單維持待付款。
+@enduml

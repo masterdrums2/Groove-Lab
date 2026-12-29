@@ -1,0 +1,106 @@
+@startuml 12_er_shop
+skinparam backgroundColor #FFFCF7
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam defaultFontSize 13
+skinparam linetype ortho
+skinparam nodesep 28
+skinparam ranksep 32
+skinparam class {
+  BackgroundColor #FFF8F1
+  BorderColor #8C4A32
+  FontColor #3B2A22
+  HeaderBackgroundColor #8C4A32
+  HeaderFontColor #FFFFFF
+}
+hide circle
+hide methods
+
+entity "accounts_customuser" as User {
+  * id : PK
+  --
+  username
+}
+
+entity "product_cart" as Cart {
+  * id : PK
+  --
+  user_id : FK
+}
+
+entity "product_cartitem" as CartItem {
+  * id : PK
+  --
+  cart_id : FK
+  product_id : FK
+  quantity
+}
+
+entity "product_product" as Product {
+  * id : PK
+  --
+  course_id : FK
+  listing_type
+  price
+  stock
+}
+
+entity "courses_course" as Course {
+  * id : PK
+  --
+  title
+}
+
+entity "product_order" as Order {
+  * id : PK
+  --
+  buyer_id : FK
+  status
+  total_amount
+}
+
+entity "product_orderitem" as OrderItem {
+  * id : PK
+  --
+  order_id : FK
+  product_id : FK
+  course_id : FK
+  quantity
+  unit_price
+}
+
+entity "product_paymentgateway" as Pay {
+  * id : PK
+  --
+  order_id : FK
+  provider
+  status
+}
+
+entity "product_delivery" as Delivery {
+  * id : PK
+  --
+  order_id : FK
+  status
+}
+
+User ||--o| Cart
+User ||--o{ Order
+Cart ||--o{ CartItem
+Product ||--o{ CartItem
+Course ||--o{ Product
+Order ||--|{ OrderItem
+Product ||--o{ OrderItem
+Course ||--o{ OrderItem
+Order ||--o{ Pay
+Order ||--o| Delivery
+
+User -[hidden]right- Cart
+Cart -[hidden]right- CartItem
+CartItem -[hidden]right- Product
+Product -[hidden]right- Course
+Order -[hidden]right- OrderItem
+Pay -[hidden]right- Delivery
+User -[hidden]down- Order
+Product -[hidden]down- Pay
+@enduml
